@@ -1,0 +1,6 @@
+lam=33 c=6842.4 R=13684.8: zeros below R=14564, targets=434725, forced=101795, fallback=1798
+  min gap delta=0.038 at t=7005.1 (pi/4h=0.225); max|d|=2.324; max|S|=1.71e-02
+  index offset at cutoff: mean(Lam-mu) last 200 = +16.589
+  y=0.038; log sup w=+0.00 at x=0.00; log inf w=-13663.31 at 1.172R
+  deviation: min +0.00 at 0.00R, max +25.09 at 1.00R
+  log(sup/inf)-2c = -21.47;  IMPLIED ln eps_zeta >= -13685.3   (-2c=-13684.8)

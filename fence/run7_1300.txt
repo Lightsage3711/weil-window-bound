@@ -1,0 +1,2 @@
+lam=7.0 a=0.875 K=495817 Tend=1300.0R  min gap 0.541 (pi/3h=0.538); mean(Lam-mu) over last 1000: +0.031 (pi/2h=0.807); run 1.8e-07
+  min gap at t=701584 = 1139.4R
