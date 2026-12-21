@@ -1,0 +1,2 @@
+rule=U lam=7.0 a=0.875 K=495817 Tend=1300.0R  min gap 0.541 (pi/3h=0.538); mean(Lam-mu) over last 1000: +0.031 (pi/2h=0.807); max|S| 1.25e-02 max|U| 7.92
+  min gap at t=698139 = 1133.8R

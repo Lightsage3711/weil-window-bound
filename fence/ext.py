@@ -1,6 +1,13 @@
 # Extended (no truncation) version of the supinf4 construction; index-paired comparison with cos(hz)
-import sys, numpy as np
+import sys, os, numpy as np
 from scipy.special import lambertw
+# Selection rule (Section 2): 'U' (default) minimises |U_{k-1}+d_k|, U=sum d_j (Rule U);
+# 'q' is the old rule, minimising |S_{k-1}+d_k/q_k|, S=sum d_j/q_j.
+# Choose with the environment variable FENCE_RULE=q|U or a trailing argument --rule=q|U.
+RULE=os.environ.get("FENCE_RULE","U")
+for _arg in list(sys.argv):
+    if _arg.startswith("--rule="): RULE=_arg.split("=",1)[1]; sys.argv.remove(_arg)
+RULE={"u":"U","w":"q"}.get(RULE,RULE); assert RULE in ("U","q"), RULE
 lam=float(sys.argv[1]); a=float(sys.argv[2]); Tend_R=float(sys.argv[3])
 R=4*np.pi*lam**2; c=R/2; h=np.log(lam); Tr=25*R; Tend=Tend_R*R
 th=lambda t: t/2*np.log(t/(2*np.pi))-t/2-np.pi/8+1/(48*t)+7/(5760*t**3)
@@ -33,18 +40,21 @@ kmax=int(Nt(np.array([Tend]))[0])
 k=np.arange(k0+1,kmax+1,dtype=float)
 q=solve(Nt,dNt,k-0.5,(k-0.5)*np.pi/h)
 chosen=np.empty_like(q); run=0.0; last=locked[-1]
+forced=np.zeros(len(q),bool); nfallback=0
 J=np.searchsorted(fence,q)
 for i in range(len(q)):
     j=J[i]; lo_=fence[j-1]; hi_=fence[j]
     cands=[x for x in (lo_,hi_) if x>last+1e-9]
-    if not cands: cands=[fence[np.searchsorted(fence,last)+1]]
-    qk=q[i]
-    best=min(cands,key=lambda x: abs(run+(x-qk)/qk))
-    run+=(best-qk)/qk; chosen[i]=best; last=best
+    if len(cands)==1: forced[i]=True
+    if not cands: cands=[fence[np.searchsorted(fence,last)+1]]; nfallback+=1
+    qk=q[i]; wk=1/qk if RULE=="q" else 1.0   # ties go to the lower candidate (listed first)
+    best=min(cands,key=lambda x: abs(run+(x-qk)*wk))
+    run+=(best-qk)*wk; chosen[i]=best; last=best
+dsel=chosen-q; Ssum=np.cumsum(dsel/q); Usum=np.cumsum(dsel)   # both running sums, whatever the rule
 Lam=np.concatenate([locked,chosen]); K=len(Lam)
 mu=(np.arange(1,K+1)-0.5)*np.pi/h
 dL=np.diff(Lam); y=dL.min()
-print(f"lam={lam} a={a} K={K} Tend={Tend_R}R  min gap {y:.3f} (pi/3h={np.pi/(3*h):.3f}); mean(Lam-mu) over last 1000: {np.mean(Lam[-1000:]-mu[-1000:]):+.3f} (pi/2h={np.pi/(2*h):.3f}); run {run:.1e}")
+print(f"rule={RULE} lam={lam} a={a} K={K} Tend={Tend_R}R  min gap {y:.3f} (pi/3h={np.pi/(3*h):.3f}); mean(Lam-mu) over last 1000: {np.mean(Lam[-1000:]-mu[-1000:]):+.3f} (pi/2h={np.pi/(2*h):.3f}); max|S| {np.abs(Ssum).max():.2e} max|U| {np.abs(Usum).max():.2f}")
 # where is min gap
 i=np.argmin(dL); print(f"  min gap at t={Lam[i]:.0f} = {Lam[i]/R:.1f}R")
 def logPhi(x):

@@ -4,10 +4,10 @@ title: "A lower bound for the smallest eigenvalue of the Weil form on [1/λ, λ]
 authors:
   - family-names: "Oviedo Briones"
     given-names: "Juan"
-date-released: "2026-12-19"
-version: "2.0"
+date-released: "2026-12-20"
+version: "3.0"
 license: MIT
-abstract: "A lower bound for the smallest eigenvalue of the Weil quadratic form restricted to [1/λ, λ]: unconditional for the half-Gram fence (Theorem F), conditional on RH and a separation hypothesis for the zeta zeros, with code and a list of 661,680 zeta zeros used for the numerical checks."
+abstract: "A lower bound for the smallest eigenvalue of the Weil quadratic form restricted to [1/λ, λ]: unconditional for the half-Gram fence (Theorem F), conditional on RH and a separation hypothesis for the zeta zeros, with a sharper one-sided version (Theorem F′), explicit RH-conditional constants for the zeta case, certified bounds for the top of the window's range, and code and a list of 661,680 zeta zeros used for the numerical checks."
 keywords:
   - "Riemann zeta function"
   - "Weil positivity"
